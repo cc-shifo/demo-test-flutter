@@ -46,3 +46,11 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+**/*.chopper.dart
+**/*.freezed.dart
+**/*.g.dart
+#/lib/network/*.chopper.dart
+#/lib/data/models/*.freezed.dart
+#/lib/data/models/*.g.dart
+#/lib/network/*.freezed.dart
+#/lib/network/*.g.dart
