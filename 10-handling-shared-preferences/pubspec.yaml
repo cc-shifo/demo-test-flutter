@@ -59,6 +59,13 @@ dependencies:
       ref: 12decbe0f592e14e03223f6f2c0c7e0e2dbd70a1
 
 dependency_overrides:
+  # TODO 后续需要修改http之中有关Interceptor的写法。
+  # 处理flutter_html-3.0.0/lib/src/tree/styled_element.dart(31,17):
+  # error G311314CC: Method not found: 'matches'问题
+  # 添加依赖后，清除cache重新编译
+  # flutter clean
+  # flutter pub get
+  # flutter pub run build_runner build
   html: 0.15.6
 
 dev_dependencies:
