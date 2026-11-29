@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:chopper/chopper.dart';
 
 import '../data/models/recipe.dart';
@@ -33,7 +35,7 @@ abstract class SpoonacularService extends ChopperService
   static SpoonacularService create() {
     final client = ChopperClient(
       baseUrl: Uri.parse(apiUrl),
-      interceptors: [_addQuery, HttpLoggingInterceptor()],
+      interceptors: [AddApiKeyInterceptor(), HttpLoggingInterceptor()],
       converter: SpoonacularConverter(),
       errorConverter: const JsonConverter(),
       services: [
@@ -45,9 +47,18 @@ abstract class SpoonacularService extends ChopperService
 }
 
 /// Add the ApiKey to the list of parameters
-Request _addQuery(Request req) {
-  final params = Map<String, dynamic>.from(req.parameters);
-  params['apiKey'] = apiKey;
+class AddApiKeyInterceptor implements Interceptor {
+  @override
+  FutureOr<Response<BodyType>> intercept<BodyType>(Chain<BodyType> chain) async {
+    // 取出当前request，追加apiKey参数
+    final originalRequest = chain.request;
+    final params = Map<String, dynamic>.from(originalRequest.parameters);
+    params['apiKey'] = apiKey;
 
-  return req.copyWith(parameters: params);
+    // 构造新request
+    final modifiedRequest = originalRequest.copyWith(parameters: params);
+
+    // ✅ 将修改后的request交给链条继续执行，必须传modifiedRequest给proceed
+    return chain.proceed(modifiedRequest);
+  }
 }
