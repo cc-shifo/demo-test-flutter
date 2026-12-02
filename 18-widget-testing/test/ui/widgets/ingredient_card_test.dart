@@ -67,7 +67,7 @@ void main() {
   // 4、测试失败会在test\widgets\failures\下生成当前代码的图片，当前代码与golden图片的合成图
   group('Golden Tests - IngredientCard', () {
     testGoldens('can support light theme', (tester) async {
-      final builder = GoldenBuilder.grid(columns: 1, widthToHeightRatio: 1)
+      final builder = GoldenBuilder.grid(columns: 2, widthToHeightRatio: 1)
         ..addScenario(
           'Light - Unchecked',
           IngredientCard(
