@@ -10,8 +10,8 @@
 #include <menubar/menubar_plugin.h>
 
 void RegisterPlugins(flutter::PluginRegistry *registry) {
-    DesktopWindowPluginRegisterWithRegistrar(
-            registry->GetRegistrarForPlugin("DesktopWindowPlugin"));
-    MenubarPluginRegisterWithRegistrar(
-            registry->GetRegistrarForPlugin("MenubarPlugin"));
+  DesktopWindowPluginRegisterWithRegistrar(
+          registry->GetRegistrarForPlugin("DesktopWindowPlugin"));
+  MenubarPluginRegisterWithRegistrar(
+          registry->GetRegistrarForPlugin("MenubarPlugin"));
 }
